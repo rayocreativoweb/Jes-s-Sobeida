@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Generador de Pases — Jesús &amp; Soveida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #5B1322;
+      --burgundy-deep: #380A14;
+      --ivory: #FAF6F0;
+      --ivory-pure: #FFFDF9;
+      --gold: #C49E5B;
+      --gold-text: #7C5A22;
+      --ink: #2C181C;
+      --muted: #685055;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      background: linear-gradient(160deg, var(--ivory) 0%, #EFE5D8 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--ivory-pure);
+      border: 1px solid rgba(196, 158, 91, 0.55);
+      border-top: 4px solid var(--burgundy);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 45px rgba(56, 10, 20, 0.14);
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      color: var(--burgundy);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(91, 19, 34, 0.25);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--gold);
+      border-color: var(--gold);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper button {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--burgundy);
+      background: var(--ivory);
+      color: var(--burgundy);
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stepper input {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .preview-box {
+      background: var(--ivory);
+      border: 1px dashed rgba(91, 19, 34, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--burgundy-deep);
+      word-break: break-all;
+    }
+
+    textarea {
+      min-height: 155px;
+      resize: vertical;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--burgundy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--burgundy); color: var(--ivory); }
+    .btn-secondary { background: transparent; color: var(--burgundy); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--gold-text);
+      min-height: 1.2em;
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Herramienta para los novios</p>
+    <h1>Generador de Pases</h1>
+
+    <div class="field">
+      <label for="guestInput">Nombre o familia (opcional)</label>
+      <input type="text" id="guestInput" placeholder="Ej. Familia Pérez" />
+    </div>
+
+    <div class="field">
+      <label for="passesInput">Cantidad de pases</label>
+      <div class="stepper">
+        <button type="button" id="decBtn" aria-label="Restar un pase">−</button>
+        <input type="number" id="passesInput" min="1" max="30" value="2" inputmode="numeric" />
+        <button type="button" id="incBtn" aria-label="Sumar un pase">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Enlace personalizado</label>
+      <div class="preview-box" id="linkPreview"></div>
+    </div>
+
+    <div class="field">
+      <label for="msgPreview">Mensaje listo para WhatsApp</label>
+      <textarea id="msgPreview" readonly></textarea>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="waSendBtn" href="#" target="_blank" rel="noopener noreferrer">
+        Enviar por WhatsApp
+      </a>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="copyMsgBtn">Copiar mensaje</button>
+        <button type="button" class="btn btn-secondary" id="copyLinkBtn">Copiar enlace</button>
+      </div>
+      <a class="btn btn-secondary" id="testLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+        Probar invitación
+      </a>
+    </div>
+
+    <p class="status" id="status"></p>
+    <p class="note">Comparte solo el enlace generado con tus invitados; guarda esta página para uso interno.</p>
+  </main>
+
+  <script>
+    const BASE_URL = 'https://rayocreativoweb.github.io/Jes-s-Sobeida/';
+    const guestInput = document.getElementById('guestInput');
+    const passesInput = document.getElementById('passesInput');
+    const linkPreview = document.getElementById('linkPreview');
+    const msgPreview = document.getElementById('msgPreview');
+    const waSendBtn = document.getElementById('waSendBtn');
+    const testLinkBtn = document.getElementById('testLinkBtn');
+    const statusEl = document.getElementById('status');
+
+    function getCleanPasses() {
+      const val = parseInt(passesInput.value, 10);
+      return Number.isFinite(val) && val >= 1 ? Math.min(val, 30) : 1;
+    }
+
+    function update() {
+      const guest = guestInput.value.trim();
+      const passes = getCleanPasses();
+      const q = [];
+      if (guest) q.push(`invitado=${encodeURIComponent(guest)}`);
+      q.push(`pases=${encodeURIComponent(passes)}`);
+
+      const customUrl = `${BASE_URL}?${q.join('&')}`;
+      const passesLabel = passes === 1 ? '1 pase' : `${passes} pases`;
+      const greeting = guest ? `¡Hola ${guest}!` : '¡Hola!';
+
+      const message =
+        `${greeting}\n\n` +
+        `Con la bendición de Dios y nuestros padres, nos encantaría que nos acompañes en nuestra boda el 27 de diciembre de 2026 en Casa Playa Esmeralda, Ciudad del Carmen.\n\n` +
+        `Pases reservados: ${passesLabel}\n\n` +
+        `Aquí tienes tu invitación digital:\n${customUrl}`;
+
+      linkPreview.textContent = customUrl;
+      msgPreview.value = message;
+      testLinkBtn.href = customUrl;
+      waSendBtn.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showStatus(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        showStatus(label);
+      } catch {
+        showStatus('No se pudo copiar; selecciónalo manualmente.');
+      }
+      document.body.removeChild(area);
+    }
+
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => { statusEl.textContent = ''; }, 2400);
+    }
+
+    document.getElementById('decBtn').addEventListener('click', () => {
+      passesInput.value = Math.max(1, getCleanPasses() - 1);
+      update();
+    });
+
+    document.getElementById('incBtn').addEventListener('click', () => {
+      passesInput.value = Math.min(30, getCleanPasses() + 1);
+      update();
+    });
+
+    guestInput.addEventListener('input', update);
+    passesInput.addEventListener('input', update);
+    document.getElementById('copyMsgBtn').addEventListener('click', () => copyText(msgPreview.value, 'Mensaje copiado.'));
+    document.getElementById('copyLinkBtn').addEventListener('click', () => copyText(linkPreview.textContent, 'Enlace copiado.'));
+
+    update();
+  </script>
+</body>
+</html>
